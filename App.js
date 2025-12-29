@@ -1,21 +1,27 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-const parent = React.createElement(
-    "div", 
-    {id:"parent"}, 
-    
-    React.createElement(
-        "div", 
-        {id:"child"}, 
-         React.createElement(
-        "h1", 
-        {id: "heading"}, 
-        "Hello world from React! H1"
-        )
-        )
+const jsxHeading = <h1 id="heading">React master using JSX react element</h1>;
+
+const elem = <span> React element</span>;
+
+//React functional component
+const HeadingComponent = () => (
+  <div id="container">
+    <h1 className="heading" id="heading">
+      Master react functional component
+    </h1>
+  </div>
 );
 
-console.log(parent)
+const Comp = () => (
+  <h1 className="heading">
+    Master React using JSX
+    {HeadingComponent()}
+    <HeadingComponent />
+  </h1>
+);
+
 const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(parent);
+
+root.render(<Comp />);

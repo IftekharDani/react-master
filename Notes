@@ -1,0 +1,17 @@
+Episode 3 - npm run start = npm start - React.createElement = React Element (JS Object) - when run .render it will convert to HTML element - JSX - jsx is HTML like or xml like syntax - is not HTML in js - Code is transpile/compile before reaches to js engine - Babel
+
+Packages to learn
+
+    - Bebel
+    - Parcel
+
+React component - Class based Component - OLD
+
+- Functional Component - NEW - Normal javascript function which return JSX
+
+  - component composition
+    - component inside another component
+
+- JSX sanitize data and prevent cross site scripting
+
+-
