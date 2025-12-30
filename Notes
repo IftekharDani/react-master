@@ -14,4 +14,31 @@ React component - Class based Component - OLD
 
 - JSX sanitize data and prevent cross site scripting
 
--
+- Episode - 4
+
+  - FoodOnline
+
+    - Header
+      - Logo
+      - Nav Items
+    - Body
+      - Search
+      - RestaurantContainer
+        - RestaurantCard
+          - Img
+          - Name of Res,
+          - Star Rating,
+          - cuisine,
+    - Footer
+      - Copyright
+      - Links
+      - Address
+      - Contact
+
+  - Props : Props in component is similar to arguments in normal javascript function
+
+  - Big applications - UI driven by config api (Backend data)
+
+  - When doing list component, unique key must be added to component to prevent render
+  - Don't use `index` in key it's bad practice
+    - Note : If you don't have any unique key we can use index at the last.
