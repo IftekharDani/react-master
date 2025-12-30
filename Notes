@@ -16,25 +16,6 @@ React component - Class based Component - OLD
 
 - Episode - 4
 
-  - FoodOnline
-
-    - Header
-      - Logo
-      - Nav Items
-    - Body
-      - Search
-      - RestaurantContainer
-        - RestaurantCard
-          - Img
-          - Name of Res,
-          - Star Rating,
-          - cuisine,
-    - Footer
-      - Copyright
-      - Links
-      - Address
-      - Contact
-
   - Props : Props in component is similar to arguments in normal javascript function
 
   - Big applications - UI driven by config api (Backend data)
@@ -42,3 +23,30 @@ React component - Class based Component - OLD
   - When doing list component, unique key must be added to component to prevent render
   - Don't use `index` in key it's bad practice
     - Note : If you don't have any unique key we can use index at the last.
+
+Episode 5
+
+    - Why react
+        - Make developer experience easy
+        - Less code and more functionality
+        - React give super power to build large scalable application
+        - Make coding experience fast
+        - optimize code for better performance
+
+    - Separate file for separate component
+    - Two types of Export/Import
+        - default EXport/Import
+            - export default Component
+            - import Component from 'path'
+        - Names Export/Import
+            - export const Component;
+            - import {Component} from 'path'
+    - React is fast/efficient on DOM manipulation
+    - React hook's
+        - Normal JS utility function with super power capability
+        - userState() - Super powerful State Variables in react
+        - userEffect()
+    - Whenever state variable changes react will rerender the component
+    - Virtual DOM
+    - Reconciliation Algorithm (React fiber)
+    - Diff Algorithm
