@@ -1,36 +1,83 @@
 import RestaurantCard from "./RestaurantCard";
-import { useState } from "react";
-
-import { resultList } from "../utils/mockData";
-
-const filterTopRated = () => {
-  //State variable - Super powerful variable
-  //Normal JS variable
-  const filteredList = listOfRestaurants.filter(
-    (restaurant) => restaurant.card.card.info.avgRating >= 4
-  );
-  setListOfRestaurants(filteredList);
-};
+import Shimmer from "./Shimmer";
+import { useState, useEffect } from "react";
 
 const Body = () => {
-  const [listOfRestaurants, setListOfRestaurants] = useState(resultList);
+  const [listOfRestaurants, setListOfRestaurants] = useState([]);
+  const [searchText, setSearchText] = useState("");
+  const [filterRestaurants, setFilterRestaurants] = useState([]);
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    const apiData = await fetch(
+      "https://www.swiggy.com/dapi/restaurants/search/v3?lat=23.2328001&lng=72.663899&str=Biryani&trackingId=undefined&submitAction=ENTER&queryUniqueId=dabc89fb-a1e7-648e-4586-4f6008a22451&selectedPLTab=RESTAURANT"
+    );
+    const json = await apiData.json();
+    console.log(json);
+    setListOfRestaurants(
+      json?.data?.cards[0]?.groupedCard?.cardGroupMap?.RESTAURANT?.cards
+    );
+    setFilterRestaurants(
+      json?.data?.cards[0]?.groupedCard?.cardGroupMap?.RESTAURANT?.cards
+    );
+  };
+
+  const filterTopRated = () => {
+    //State variable - Super powerful variable
+    //Normal JS variable
+    const filteredList = listOfRestaurants.filter(
+      (restaurant) => restaurant.card.card.info.avgRating >= 4.5
+    );
+    setFilterRestaurants(filteredList);
+  };
+
+  if (listOfRestaurants.length <= 0) {
+    return <Shimmer />;
+  }
+
   return (
     <div id="body">
       <div className="filter">
+        <div className="search">
+          <input
+            type="text"
+            className="search-box"
+            value={searchText}
+            onChange={(e) => {
+              setSearchText(e.target.value);
+            }}
+          />
+        </div>
         <button
           className="filter-btn"
           onClick={() => {
-            const filteredList = listOfRestaurants.filter(
-              (restaurant) => restaurant.card.card.info.avgRating >= 4
+            console.log(searchText);
+            const filteredList = listOfRestaurants.filter((restaurant) =>
+              restaurant.card.card.info.name
+                .toLowerCase()
+                .includes(searchText.toLocaleLowerCase())
             );
-            setListOfRestaurants(filteredList);
+            setFilterRestaurants(filteredList);
           }}
         >
+          search
+        </button>
+        <button className="filter-btn" onClick={filterTopRated}>
           Top Rated Restaurant
+        </button>
+        <button
+          className="filter-btn"
+          onClick={() => {
+            setFilterRestaurants(listOfRestaurants);
+          }}
+        >
+          All Restaurant
         </button>
       </div>
       <div className="res-container">
-        {listOfRestaurants.map((restaurant) => (
+        {filterRestaurants.map((restaurant) => (
           <RestaurantCard
             key={restaurant.card.card.info.id}
             resData={restaurant}

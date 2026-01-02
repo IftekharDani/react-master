@@ -50,3 +50,31 @@ Episode 5
     - Virtual DOM
     - Reconciliation Algorithm (React fiber)
     - Diff Algorithm
+
+Episode 6
+
+- Monolithic and Microservice
+  - Monolithic
+    - Single application
+    - All the responsibility in single app
+  - Microservice
+    - Follow single responsibility
+    - Different services deployed to diff port and mapped to domain
+- Two approached to fetch data from backend
+
+  - 1. [As soon as page Loads] -> API -> Render the UI
+  - 2. [As soon as page Loads] -> Render UI -> API call -> Re render with new data
+
+- useEffect
+
+  - Normal function
+  - and two arguments
+    - callback function and dependencies array
+  - useEffect call :
+    > When component render and as soon as render finish the useEffect callback is call
+
+- Whenever state variable update, React triggers a reconciliation cycle (re-render)
+
+  - Identify the different between two virtual DOM and render only updated the DOM
+
+  - New react fiber algorithm for reconciliation make react faster
