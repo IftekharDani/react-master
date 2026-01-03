@@ -71,10 +71,34 @@ Episode 6
   - and two arguments
     - callback function and dependencies array
   - useEffect call :
-    > When component render and as soon as render finish the useEffect callback is call
+  - When component render and as soon as render finish the useEffect callback is call
+  - if no dependency array => UseEffect is called on every render
+  - If dependency array is empty = [] => useEffect is called on initial render (Just one)
+  - If dependency array is property then call everyTime when proper change
 
 - Whenever state variable update, React triggers a reconciliation cycle (re-render)
 
   - Identify the different between two virtual DOM and render only updated the DOM
 
   - New react fiber algorithm for reconciliation make react faster
+
+- useState
+
+  - Always in component
+  - Create state variables on top
+  - Don't create useState inside if-else condition, For-Loop, function.it may lead to inconsistency
+  -
+
+- Routing
+
+  - react-router
+    - createBrowserRouter
+    - RouterProvider
+    - errorElement : to display the page if no page found
+    - useRouteError - state use to get errors
+    - Link - provide by react-router and works similar to link.
+      - It will redirect to page without refresh the whole page
+
+- Two types of routing
+  - Client side Routing
+  - Server Side Routing

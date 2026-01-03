@@ -1,7 +1,7 @@
 import RestaurantCard from "./RestaurantCard";
 import Shimmer from "./Shimmer";
 import { useState, useEffect } from "react";
-
+import { Link } from "react-router";
 const Body = () => {
   const [listOfRestaurants, setListOfRestaurants] = useState([]);
   const [searchText, setSearchText] = useState("");
@@ -78,10 +78,12 @@ const Body = () => {
       </div>
       <div className="res-container">
         {filterRestaurants.map((restaurant) => (
-          <RestaurantCard
+          <Link
+            to={"/restaurant/" + restaurant.card.card.info.id}
             key={restaurant.card.card.info.id}
-            resData={restaurant}
-          />
+          >
+            <RestaurantCard resData={restaurant} />
+          </Link>
         ))}
       </div>
     </div>
