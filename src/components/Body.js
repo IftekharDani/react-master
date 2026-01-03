@@ -8,6 +8,14 @@ const Body = () => {
   const [filterRestaurants, setFilterRestaurants] = useState([]);
   useEffect(() => {
     fetchData();
+    const timer = setInterval(() => {
+      console.log("MASTER REACT");
+    }, 1000);
+
+    return function () {
+      console.log("Unmount");
+      clearInterval(timer);
+    };
   }, []);
 
   const fetchData = async () => {
