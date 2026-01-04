@@ -2,44 +2,23 @@ import RestaurantCard from "./RestaurantCard";
 import Shimmer from "./Shimmer";
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
+import useOnlineStatus from "../utils/useOnlineStatus";
+import useRestaurant from "../utils/useRestaurant";
+
 const Body = () => {
-  const [listOfRestaurants, setListOfRestaurants] = useState([]);
+  let {
+    filterRestaurants,
+    listOfRestaurants,
+    filterTopRated,
+    searchRestaurants,
+    displayAllRestaurants,
+  } = useRestaurant();
   const [searchText, setSearchText] = useState("");
-  const [filterRestaurants, setFilterRestaurants] = useState([]);
-  useEffect(() => {
-    fetchData();
-    const timer = setInterval(() => {
-      console.log("MASTER REACT");
-    }, 1000);
+  const isOnline = useOnlineStatus();
 
-    return function () {
-      console.log("Unmount");
-      clearInterval(timer);
-    };
-  }, []);
-
-  const fetchData = async () => {
-    const apiData = await fetch(
-      "https://www.swiggy.com/dapi/restaurants/search/v3?lat=23.2328001&lng=72.663899&str=Biryani&trackingId=undefined&submitAction=ENTER&queryUniqueId=dabc89fb-a1e7-648e-4586-4f6008a22451&selectedPLTab=RESTAURANT"
-    );
-    const json = await apiData.json();
-    console.log(json);
-    setListOfRestaurants(
-      json?.data?.cards[0]?.groupedCard?.cardGroupMap?.RESTAURANT?.cards
-    );
-    setFilterRestaurants(
-      json?.data?.cards[0]?.groupedCard?.cardGroupMap?.RESTAURANT?.cards
-    );
-  };
-
-  const filterTopRated = () => {
-    //State variable - Super powerful variable
-    //Normal JS variable
-    const filteredList = listOfRestaurants.filter(
-      (restaurant) => restaurant.card.card.info.avgRating >= 4.5
-    );
-    setFilterRestaurants(filteredList);
-  };
+  if (!isOnline) {
+    return <h1>You are offline, Please check your connection</h1>;
+  }
 
   if (listOfRestaurants.length <= 0) {
     return <Shimmer />;
@@ -61,13 +40,7 @@ const Body = () => {
         <button
           className="filter-btn"
           onClick={() => {
-            console.log(searchText);
-            const filteredList = listOfRestaurants.filter((restaurant) =>
-              restaurant.card.card.info.name
-                .toLowerCase()
-                .includes(searchText.toLocaleLowerCase())
-            );
-            setFilterRestaurants(filteredList);
+            searchRestaurants(searchText);
           }}
         >
           search
@@ -78,7 +51,7 @@ const Body = () => {
         <button
           className="filter-btn"
           onClick={() => {
-            setFilterRestaurants(listOfRestaurants);
+            displayAllRestaurants();
           }}
         >
           All Restaurant

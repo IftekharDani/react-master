@@ -89,6 +89,8 @@ Episode 6
   - Don't create useState inside if-else condition, For-Loop, function.it may lead to inconsistency
   -
 
+Episode 7
+
 - Routing
 
   - react-router
@@ -102,3 +104,32 @@ Episode 6
 - Two types of routing
   - Client side Routing
   - Server Side Routing
+
+Episode 8
+
+- Class based component
+
+  - Use different lifecycle methods
+
+    - Constructor
+    - render
+    - componentDidMount - Call after component mount
+      - Used mostly to call apis
+    - componentDidUpdate - After re-render (when state variable change)
+    - componentWillUnmount - When component Unmount
+
+  - useEffect is not similar to componentDidMount
+  - useEffect provide the return function which call when component unmount
+
+Episode 9
+
+- custom hooks
+  - modularize code
+  - Similar to utility function
+- production build
+  - For scaling
+    - Chunking, Code splitting, Dynamic bundling - (To make app in smaller chunk)
+    - Lazy Loading
+      - The component loads once go to that component
+  - Logical bundle - Make bundle based on feature
+  -

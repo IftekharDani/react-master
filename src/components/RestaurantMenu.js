@@ -1,19 +1,13 @@
-import { useEffect, useState } from "react";
 import Shimmer from "./Shimmer";
+import { useParams } from "react-router";
+import useRestaurantMenu from "../utils/useRestaurantMenu";
 
 const RestaurantMenu = () => {
-  const [restaurantDetail, setRestaurantDetail] = useState(null);
-  useEffect(() => {
-    fetchMenu();
-  }, []);
+  const { resId } = useParams();
 
-  const fetchMenu = async () => {
-    const data = await fetch(
-      "https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=23.1266329&lng=72.6496184&restaurantId=92266&catalog_qa=undefined&submitAction=ENTER"
-    );
-    const json = await data.json();
-    setRestaurantDetail(json?.data);
-  };
+  console.log(resId);
+
+  const restaurantDetail = useRestaurantMenu(resId);
 
   if (restaurantDetail === null) return <Shimmer />;
 
