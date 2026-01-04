@@ -133,3 +133,20 @@ Episode 9
       - The component loads once go to that component
   - Logical bundle - Make bundle based on feature
   -
+
+Episode 10
+
+- Different way to apply css
+
+  - Normal css
+  - SASS ans SCSS
+  - styled component
+  - Different Lib UI
+    - Material UI
+    - bootstrap
+    - Chakra UI
+    - Ant UI
+    - tailwindcss
+
+- tailwindcss
+  - bundle only required css

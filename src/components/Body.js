@@ -25,39 +25,46 @@ const Body = () => {
   }
 
   return (
-    <div id="body">
-      <div className="filter">
-        <div className="search">
+    <div className="body">
+      <div className="filter flex items-center">
+        <div className="search m-4 p-4">
           <input
             type="text"
-            className="search-box"
+            className="border border-solid border-black"
             value={searchText}
             onChange={(e) => {
               setSearchText(e.target.value);
             }}
           />
+          <button
+            className="px-4 py-2 m-4 bg-green-100 rounded-lg cursor-pointer"
+            onClick={() => {
+              searchRestaurants(searchText);
+            }}
+          >
+            search
+          </button>
         </div>
-        <button
-          className="filter-btn"
-          onClick={() => {
-            searchRestaurants(searchText);
-          }}
-        >
-          search
-        </button>
-        <button className="filter-btn" onClick={filterTopRated}>
-          Top Rated Restaurant
-        </button>
-        <button
-          className="filter-btn"
-          onClick={() => {
-            displayAllRestaurants();
-          }}
-        >
-          All Restaurant
-        </button>
+        <div className="m-2">
+          <button
+            className="px-4 py-2 bg-gray-50 rounded-lg cursor-pointer"
+            onClick={filterTopRated}
+          >
+            Top Rated Restaurant
+          </button>
+        </div>
+        <div className="m-2">
+          <button
+            className="px-4 py-2 bg-gray-50 rounded-lg cursor-pointer"
+            onClick={() => {
+              displayAllRestaurants();
+            }}
+          >
+            All Restaurant
+          </button>
+        </div>
       </div>
-      <div className="res-container">
+      <div className="flex flex-wrap">
         {filterRestaurants.map((restaurant) => (
           <Link
             to={"/restaurant/" + restaurant.card.card.info.id}
