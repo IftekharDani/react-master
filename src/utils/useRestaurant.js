@@ -18,6 +18,10 @@ const useRestaurant = () => {
     setFilterRestaurants(
       json?.data?.cards[0]?.groupedCard?.cardGroupMap?.RESTAURANT?.cards
     );
+    console.log(`dat ======`);
+    console.log(
+      json?.data?.cards[0]?.groupedCard?.cardGroupMap?.RESTAURANT?.cards
+    );
   };
 
   const filterTopRated = () => {

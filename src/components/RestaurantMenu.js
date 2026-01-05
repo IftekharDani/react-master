@@ -1,32 +1,41 @@
 import Shimmer from "./Shimmer";
 import { useParams } from "react-router";
 import useRestaurantMenu from "../utils/useRestaurantMenu";
+import RestaurantCategory from "./RestaurantCategory";
+import { useState } from "react";
 
 const RestaurantMenu = () => {
   const { resId } = useParams();
 
-  console.log(resId);
+  const [showItemByIndex, setShowItemByIndex] = useState(null);
 
   const restaurantDetail = useRestaurantMenu(resId);
 
   if (restaurantDetail === null) return <Shimmer />;
 
   const { name } = restaurantDetail?.cards[2]?.card?.card?.info;
+  const categories =
+    restaurantDetail?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards.filter(
+      (singleCard) =>
+        singleCard?.card?.card?.["@type"] ===
+        "type.googleapis.com/swiggy.presentation.food.v2.ItemCategory"
+    );
 
-  const { itemCards } =
-    restaurantDetail?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards[2]
-      ?.card?.card;
   return (
-    <div>
-      <h1>{name}</h1>
-      <h2>Menu</h2>
-      <ul>
-        {itemCards.map((item) => (
-          <li key={item.card.info.id}>
-            {item.card.info.name}: {item.card.info.price}
-          </li>
-        ))}
-      </ul>
+    <div className="text-center py-2 m-2">
+      <h1 className="font-bold text-2xl">{name}</h1>
+      {categories.map((category, index) => (
+        <RestaurantCategory
+          key={category.card.card.title}
+          data={category.card.card}
+          showItem={index === showItemByIndex}
+          setShowItemByIndex={() =>
+            showItemByIndex === index
+              ? setShowItemByIndex(null)
+              : setShowItemByIndex(index)
+          }
+        />
+      ))}
     </div>
   );
 };

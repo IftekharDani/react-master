@@ -150,3 +150,32 @@ Episode 10
 
 - tailwindcss
   - bundle only required css
+
+episode-11 - Manage data
+
+- React application have UI layer and data layer
+
+- Higher order component
+
+  - Higher order component is take existing component and enhance the component and return new component
+
+- Control and un-control component
+  - UnControl component
+    - component itSelf controlling the property by state
+- Control component
+
+  - Parent component controlling the component property by state
+
+- Lifting state up
+
+  - Use Parent component state in child component
+  - And update the Parent state from child component
+
+- Pops drilling
+
+  - When props passing from parent to child and have too many nested component called as Props drilling
+
+- React context
+  - To avoid Props drilling use React context
+  - Global space to store data
+  - If data use in multiple places stored in context
