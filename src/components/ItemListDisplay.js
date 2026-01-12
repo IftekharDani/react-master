@@ -1,6 +1,12 @@
 import { CDN_URL } from "../utils/constants";
+import { addItem } from "../utils/slices/cartSlice";
+import { useDispatch } from "react-redux";
 
 const ItemListDisplay = ({ itemCards }) => {
+  const dispatch = useDispatch();
+  const handleAddItem = (item) => {
+    dispatch(addItem(item));
+  };
   return (
     <div>
       {itemCards.map((item) => (
@@ -18,7 +24,10 @@ const ItemListDisplay = ({ itemCards }) => {
           </div>
           <div className="w-3/12 p-4">
             <div className="absolute">
-              <button className="p-2 mx-2 bg-black text-white shadow-lg rounded-lg">
+              <button
+                className="p-2 mx-2 bg-black text-white shadow-lg rounded-lg cursor-pointer"
+                onClick={() => handleAddItem(item)}
+              >
                 Add +
               </button>
             </div>

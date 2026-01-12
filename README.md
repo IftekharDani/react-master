@@ -37,3 +37,12 @@
     - Links
     - Address
     - Contact
+
+# Redux Toolkit
+
+    - Install @reduxjs/toolkit and react-redux
+    - Build store
+    - Connect store to app
+    - Slice (cart slice)
+    - dispatch action
+    - Selector

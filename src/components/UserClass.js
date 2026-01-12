@@ -5,10 +5,8 @@ class UserClass extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      count: 0,
       user: null,
     };
-    //console.log(this.props.name + " Child constructor");
   }
   async componentDidMount() {
     //console.log(this.props.name + " Child componentDidMount");
@@ -16,8 +14,7 @@ class UserClass extends React.Component {
       "https://api.github.com/users/" + this.props.username
     );
     const json = await data.json();
-    console.log(json);
-    this.setState({ user: json, count: 0 });
+    this.setState({ user: json });
   }
   componentDidUpdate() {
     console.log(this.props.username + " componentDidUpdate");
@@ -35,14 +32,6 @@ class UserClass extends React.Component {
         <h2 className="py-2 font-bold">Name : {name}</h2>
         <h3>Location {location}</h3>
         <h4>Company : {company}</h4>
-        <h4>Count: this.state.count</h4>
-        <button
-          onClick={() => {
-            this.setState({ count: this.state.count + 1 });
-          }}
-        >
-          Count Increase
-        </button>
       </div>
     );
   }

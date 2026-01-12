@@ -179,3 +179,24 @@ episode-11 - Manage data
   - To avoid Props drilling use React context
   - Global space to store data
   - If data use in multiple places stored in context
+
+Episode 12
+
+- Redux
+  - Use when data is heavily used
+  - Application grown then used Redux
+  - Libs
+    - Redux - core lib , state management
+    - redux-react - bridge between redux and react
+    - redux-toolkit - new way to use redux in react
+- Redux store store data in common object
+  - Logical separation of data - Slice
+- Write data in Redux store
+
+  - Dispatch (action ) -> Reducer function -> Modify the slice of store -> Data updated in store
+
+- Read data from Redux
+  - Selector (Subscribing to the store) -> Read from Store
+  - Selector
+    - it is hook and comes from redux-react lib
+- redux toolkit using immer in BTS

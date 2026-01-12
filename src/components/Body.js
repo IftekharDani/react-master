@@ -22,7 +22,10 @@ const Body = () => {
     return <h1>You are offline, Please check your connection</h1>;
   }
 
+  console.log(`Body listOfRestaurants data ======`, listOfRestaurants);
+
   if (listOfRestaurants.length <= 0) {
+    console.log(`Shimmer`, listOfRestaurants);
     return <Shimmer />;
   }
 
