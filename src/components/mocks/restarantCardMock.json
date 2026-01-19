@@ -1,0 +1,106 @@
+{
+    "card": {
+        "card": {
+            "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
+            "info": {
+                "id": "51453",
+                "name": "Banerjee'S Alfa Restaurant",
+                "city": "10",
+                "slugs": {
+                    "restaurant": "alfa-gandhinagar-gandhinagar",
+                    "city": "ahmedabad"
+                },
+                "cloudinaryImageId": "FOOD_CATALOG/IMAGES/CMS/2025/2/20/430d3809-0ebc-4620-917c-bfe9b8d9921f_51ddd958-a54d-43d6-8c80-3d75f118df3f.jpg",
+                "address": "316/317,316-Shopping Centre, Sector 17, Gandhinagar",
+                "locality": "Gandhinagar",
+                "areaName": "Gandhinagar",
+                "costForTwo": "40000",
+                "costForTwoMessage": "₹400 FOR TWO",
+                "cuisines": [
+                    "Seafood",
+                    "Mughlai",
+                    "North Indian",
+                    "Biryani",
+                    "Fast Food"
+                ],
+                "avgRating": 4.5,
+                "feeDetails": {},
+                "parentId": "41202",
+                "avgRatingString": "4.5",
+                "totalRatingsString": "19K+",
+                "promoted": true,
+                "adTrackingId": "cid=31bcfc6d-9742-4d7a-8b91-8b107d9954dc~p=0~adgrpid=31bcfc6d-9742-4d7a-8b91-8b107d9954dc#ag1~mp=SWIGGY_IN~bl=FOOD~aet=RESTAURANT~aeid=51453~plpr=SEARCH#RESTAURANT~st=biryani~eid=21d60ee3-e568-4b31-a762-4e882ad79ca6~srvts=1768222143502",
+                "sla": {
+                    "deliveryTime": 21,
+                    "minDeliveryTime": 20,
+                    "maxDeliveryTime": 25,
+                    "lastMileTravel": 1.7,
+                    "serviceability": "SERVICEABLE",
+                    "rainMode": "RAIN_MODE_NONE",
+                    "slaString": "20-25 MINS",
+                    "lastMileTravelString": "1.7 km",
+                    "iconType": "ICON_TYPE_EMPTY"
+                },
+                "availability": {
+                    "nextCloseMessage": "Closes soon",
+                    "opened": true,
+                    "restaurantClosedMeta": {}
+                },
+                "badges": {},
+                "aggregatedDiscountInfoV3": {
+                    "header": "ITEMS",
+                    "subHeader": "AT ₹19",
+                    "logoCtx": {
+                        "text": "BENEFITS"
+                    }
+                },
+                "ratingSlab": "RATING_SLAB_5",
+                "orderabilityCommunication": {
+                    "title": {},
+                    "subTitle": {},
+                    "message": {},
+                    "customIcon": {},
+                    "commsStyling": {}
+                },
+                "cartOrderabilityNudgeBanner": {
+                    "parameters": {},
+                    "presentation": {}
+                },
+                "externalRatings": {
+                    "aggregatedRating": {
+                        "rating": "4.1",
+                        "ratingCount": "2.1K+"
+                    },
+                    "source": "GOOGLE",
+                    "sourceIconImageId": "v1704440323/google_ratings/rating_google_tag"
+                },
+                "ratingsDisplayPreference": "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
+                "featuredSectionInfo": {
+                    "sectionTitle": "More"
+                },
+                "campaignId": "31bcfc6d-9742-4d7a-8b91-8b107d9954dc",
+                "showEoOffer": true
+            },
+            "analytics": {
+                "screenName": "explore",
+                "context": "{\"tid\":\"undefined\",\"grid\":\"225ac418-eac6-4273-b075-b6a9c03ccae8\",\"queryUniqueId\":\"dabc89fb-a1e7-648e-4586-4f6008a22451\",\"query\":\"Biryani\",\"adTrackingId\":\"cid=31bcfc6d-9742-4d7a-8b91-8b107d9954dc~p=0~adgrpid=31bcfc6d-9742-4d7a-8b91-8b107d9954dc#ag1~mp=SWIGGY_IN~bl=FOOD~aet=RESTAURANT~aeid=51453~plpr=SEARCH#RESTAURANT~st=biryani~eid=21d60ee3-e568-4b31-a762-4e882ad79ca6~srvts=1768222143502\"}",
+                "objectValue": "51453",
+                "impressionObjectName": "impression-restaurant-ad",
+                "clickObjectName": "click-restaurant-ad"
+            },
+            "ctaWithParams": {
+                "link": "swiggy://menu",
+                "type": "DEEPLINK",
+                "params": {
+                    "sourceSessionId": "p36244d6-2810-4a61-a63e-219e693fc650",
+                    "source": "SEARCH",
+                    "isSld": "false",
+                    "sourceRequestId": "6964edbfcef18a1952aaa682e73c9d4a",
+                    "qrEnabled": "false",
+                    "restaurant_id": "51453",
+                    "query": "Biryani"
+                }
+            }
+        }
+    }
+}

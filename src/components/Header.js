@@ -1,5 +1,5 @@
-import { useContext, useState } from "react";
 import { LOGO_URL } from "../utils/constants";
+import { useContext, useState } from "react";
 import { Link } from "react-router";
 import useOnlineStatus from "../utils/useOnlineStatus";
 import UserContext from "../utils/UserContext";
@@ -12,7 +12,7 @@ const Header = () => {
   const { loggedInUser } = useContext(UserContext);
 
   const cartItems = useSelector((store) => store.cart.items);
-  console.log(cartItems);
+
   return (
     <div className="flex justify-between bg-gray-200 shadow-lg ">
       <div className="logo-container">
@@ -44,7 +44,6 @@ const Header = () => {
               btnNameLogin === "Login"
                 ? setBtnNameLogin("Logout")
                 : setBtnNameLogin("Login");
-              console.log(btnNameLogin);
             }}
           >
             {btnNameLogin}

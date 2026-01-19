@@ -12,6 +12,7 @@ const ItemListDisplay = ({ itemCards }) => {
       {itemCards.map((item) => (
         <div
           key={item.card.info.id}
+          data-testid="cardItems"
           className="p-2 m-2 text-left border-b-4 border-gray-200 flex justify-between"
         >
           <div className="w-9/12">

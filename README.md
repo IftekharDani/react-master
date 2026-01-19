@@ -46,3 +46,24 @@
     - Slice (cart slice)
     - dispatch action
     - Selector
+
+# Types of testing (Developer)
+
+    - Unit testing
+    - Integration testing
+    - End to End testing - e2e testing
+
+# Setting up testing
+
+    - Install React testing lib
+    - Install Jest
+    - Install Babel dependencies
+    - Configure Babel
+    - Config parcel config file (.parcelrc) to To disable Babel transpilation in Parcel
+    - Jest configuration
+        - install js
+        - to configure the js config file(jest.config.js) - npx create-jest@latest
+    - install jsdom lin
+        - npm install --save-dev jest-environment-jsdom
+    - install @babel/preset-react and configure in babel to understand jsx by test env.
+    - npm i -D @testing-library/jest-dom

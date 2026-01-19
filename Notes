@@ -200,3 +200,9 @@ Episode 12
   - Selector
     - it is hook and comes from redux-react lib
 - redux toolkit using immer in BTS
+
+Episode 13
+
+- React Testing lib
+  - React testing lib build on top of DOM testing lib
+  - Jest lib used by react testing lib

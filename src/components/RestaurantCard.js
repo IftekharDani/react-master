@@ -11,7 +11,10 @@ const RestaurantCard = (props) => {
     sla,
   } = info;
   return (
-    <div className="p-4 m-4 w-[250px] rounded-lg bg-gray-100 hover:bg-gray-300">
+    <div
+      data-testid="restCard"
+      className="p-4 m-4 w-[250px] rounded-lg bg-gray-100 hover:bg-gray-300"
+    >
       <img
         className="rounded-lg"
         alt={props.resData.resName}

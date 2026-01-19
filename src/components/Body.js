@@ -22,10 +22,7 @@ const Body = () => {
     return <h1>You are offline, Please check your connection</h1>;
   }
 
-  console.log(`Body listOfRestaurants data ======`, listOfRestaurants);
-
   if (listOfRestaurants.length <= 0) {
-    console.log(`Shimmer`, listOfRestaurants);
     return <Shimmer />;
   }
 
@@ -35,6 +32,7 @@ const Body = () => {
         <div className="search m-4 p-4">
           <input
             type="text"
+            data-testid="inputText"
             className="border border-solid border-black"
             value={searchText}
             onChange={(e) => {

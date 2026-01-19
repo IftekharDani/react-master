@@ -16,9 +16,7 @@ class UserClass extends React.Component {
     const json = await data.json();
     this.setState({ user: json });
   }
-  componentDidUpdate() {
-    console.log(this.props.username + " componentDidUpdate");
-  }
+  componentDidUpdate() {}
 
   render() {
     if (!this.state.user) {
